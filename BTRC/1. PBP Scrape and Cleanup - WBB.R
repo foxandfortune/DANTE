@@ -129,6 +129,9 @@ pbp_raw <- pbp_raw %>%
   select(-c(start_game_seconds_remaining, #start_quarter_seconds_remaining, start_half_seconds_remaining,
             #end_quarter_seconds_remaining, end_half_seconds_remaining, end_game_seconds_remaining,
             coordinate_x, coordinate_y)) %>% 
+  # ESPN's play-by-play now has its own shot_value column (2 or 3 on field-goal
+  # tries, blank on free throws). Ours comes from score_value just below, so drop theirs.
+  select(-any_of("shot_value")) %>% 
   # Add players 
   left_join(players2, by = c("athlete_id_1" = "athlete_id",
                             "team_id")) %>% 
